@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>QR Code Generator with Download</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    max-width: 400px;
+    margin: 40px auto;
+    text-align: center;
+  }
+  input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    font-size: 16px;
+    box-sizing: border-box;
+  }
+  button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  #qrcode {
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<h2>QR Code Generator with Download</h2>
+<input type="text" id="text" placeholder="Enter text or URL" />
+<button onclick="generateQR()">Generate QR Code</button>
+<button id="downloadBtn" style="display:none;" onclick="downloadQR()">Download Image</button>
+<div id="qrcode"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/qrcode/build/qrcode.min.js"></script>
+<script>
+  let currentCanvas = null;
+
+  function generateQR() {
+    const text = document.getElementById('text').value.trim();
+    const qrcodeDiv = document.getElementById('qrcode');
+    const downloadBtn = document.getElementById('downloadBtn');
+    qrcodeDiv.innerHTML = '';
+    downloadBtn.style.display = 'none';
+
+    if (!text) {
+      alert('Please enter some text or URL');
+      return;
+    }
+
+    QRCode.toCanvas(text, { width: 200 }, function (error, canvas) {
+      if (error) {
+        alert('Error generating QR code');
+        return;
+      }
+      currentCanvas = canvas;
+      qrcodeDiv.appendChild(canvas);
+      downloadBtn.style.display = 'inline-block';
+    });
+  }
+
+  function downloadQR() {
+    if (!currentCanvas) return;
+
+    const link = document.createElement('a');
+    link.download = 'qrcode.png';
+    link.href = currentCanvas.toDataURL('image/png');
+    link.click();
+  }
+</script>
+
+</body>
+</html>
